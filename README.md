@@ -1,32 +1,18 @@
-# INONGSHOP
+# คู่มือนำ UBVC Marketplace ขึ้นออนไลน์ (Firebase + GitHub Pages + Mobile App)
 
-เปิด `index.html` ด้วย Chrome/Edge และเชื่อมต่ออินเทอร์เน็ต ไม่ต้องเปิดเซิร์ฟเวอร์
+## ขั้นตอนที่ 1: สร้างฐานข้อมูล Firebase (ฟรี)
+1. ไปที่ https://console.firebase.google.com แล้วกด **Create a project**
+2. สร้าง **Firestore Database** → เลือก **Start in test mode** → กด Enable
+3. กดไอคอนรูปเว็บ `</>` เพื่อเพิ่ม Web App แล้วคัดลอกค่า `projectId` และ `apiKey`
+4. เปิดไฟล์ `index.html` ค้นหา `DEFAULT_FIREBASE_CONFIG` แล้วนำ `projectId` และ `apiKey` มาใส่ (หรือเข้าไปกรอกในหน้า **Admin → เชื่อมต่อ Firebase ออนไลน์** หลังเปิดเว็บก็ได้)
 
-## ไฟล์หลัก
+## ขั้นตอนที่ 2: นำเว็บขึ้นออนไลน์ด้วย GitHub Pages (ฟรี)
+1. สร้าง Repository ใหม่บน https://github.com (ตั้งเป็น Public)
+2. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ (`index.html`, `manifest.json`, `sw.js`, `icon.svg`) ขึ้นไปที่ Root ของ Repository
+3. ไปที่ **Settings → Pages → Branch: main → Save**
+4. รอประมาณ 1–2 นาที จะได้ลิงก์เว็บออนไลน์ `https://<ชื่อผู้ใช้>.github.io/<ชื่อ-repo>/`
 
-- `index.html` — หน้าเว็บ ทุกเมนูเปิดจากหน้านี้
-- `assets/` — รูปสำรอง CSS และ JavaScript ที่เว็บใช้งาน ห้ามนำออก
-- `firebase.json` และ `firestore.rules` — การตั้งค่าและสิทธิ์ฐานข้อมูล
-- `development/` — ต้นฉบับและเครื่องมือสำหรับแก้ไข/ทดสอบ ไม่ต้องเปิดเมื่อใช้งานเว็บ
-
-ระบบชำระเงินและคีย์เป็นการสาธิต ไม่มีการรับเงินจริง ผู้ดูแลคือ rust2tf2@gmail.com ใช้รหัสผ่านสมาชิก Firebase ของตนเอง
-
-## ชำระเงินจำลอง
-
-สมาชิก: สร้างคำสั่งซื้อ → ไปชำระเงินจำลอง → เลือกโอนหรือสแกน → แนบภาพสลิปจำลอง PNG/JPEG ไม่เกิน 200 KB (เว้นว่างเพื่อสร้างหลักฐาน DEMO) → รอแอดมินตรวจ → รับคีย์ที่เมนูคลังเกม
-
-ผู้ดูแล: หลังบ้าน → คำสั่งซื้อ / ตรวจชำระ → ดูหลักฐาน → อนุมัติและส่งคีย์ หรือไม่อนุมัติ / ยกเลิก ยอดทั้งหมดเป็นยอดสมมติ ใบเสร็จไม่ใช่เอกสารทางการเงิน
-
-แก้ชื่อธนาคาร ผู้รับ คำแนะนำ และเปิด/ปิดช่องทางได้ที่ หลังบ้าน → ตั้งค่าชำระเงิน รหัสบัญชีรับเฉพาะ DEMO- ตามด้วยตัวอักษรอังกฤษ ไม่ใช้เลขจริง QR เป็นภาพสาธิตที่สแกนโอนไม่ได้ ไม่มีบัตรหรือการตรวจสลิปธนาคารจริง ห้ามแนบสลิปจริง รูปหลักฐานเก็บกับคำสั่งซื้อใน Firebase โดยเจ้าของและแอดมินเท่านั้นที่อ่านได้
-
-## แก้ไขและทดสอบ
-
-เปิดโฟลเดอร์ `development` แล้วรัน `npm ci` ตามด้วย `npm run build` เพื่อสร้างไฟล์เว็บกลับไปยัง index.html และ assets ที่โฟลเดอร์หลัก ใช้ `npm run test:ui` ทดสอบส่วนหน้า ส่วนการทดสอบฐานข้อมูลต้องมี Java 21+ และ Firebase CLI แล้วรันจาก development: `firebase emulators:exec --config ../firebase.json --project demo-inong-static --only auth,firestore "npm test"` ห้ามทดสอบด้วย project จริง
-
-ต้นฉบับหน้าตาอยู่ใน development/src/page.html, storefront.js, restored.css และ ui.js ส่วนการเชื่อมข้อมูลอยู่ใน development/firebase-adapter.js
-
-## GitHub
-
-นำโฟลเดอร์ shop ขึ้น repository ได้ โดยเก็บ index.html และ assets ไว้ตำแหน่งเดิม ไม่อัปโหลด node_modules รหัสผ่าน token service-account JSON หรือสำรองข้อมูลสมาชิก สามารถเก็บ development เพื่อให้อาจารย์ตรวจต้นฉบับได้
-
-ฐานข้อมูล Firebase: inong-56c0f / default (ไม่มีวงเล็บ) อย่าเปลี่ยนเป็น (default) และอย่าเปิดกฎอ่านเขียนสาธารณะ
+## ขั้นตอนที่ 3: ใช้งานเป็นแอปมือถือ (Mobile App)
+- **Android (Chrome):** เปิดลิงก์ GitHub Pages → แตะเมนู 3 จุด → เลือก **ติดตั้งแอป (Install App)**
+- **iPhone (Safari):** เปิดลิงก์ → แตะปุ่มแชร์ → เลือก **เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)**
+- **ต้องการไฟล์ `.APK` ส่งโปรเจคจบ:** นำลิงก์ GitHub Pages ไปวางที่ https://www.pwabuilder.com แล้วกด Package for Stores → Android เพื่อดาวน์โหลดไฟล์ APK ได้ฟรี
